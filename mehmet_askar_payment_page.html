@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>💈 Mehmet Aşkar | Ödeme</title>
+<link rel="preconnect" href="https://fonts.gstatic.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  :root{--card-bg:rgba(255,255,255,0.95);--accent1:#b45309;--accent2:#f59e0b;--muted:#6b7280}
+  html,body{height:100%;margin:0}
+  body{font-family:'Poppins',sans-serif;background:#6b4b36;display:flex;align-items:center;justify-content:center;padding:24px}
+  /* Wood background using SVG pattern for offline friendliness */
+  body::before{
+    content:"";position:fixed;inset:0;background-image:
+    linear-gradient( rgba(0,0,0,0.12), rgba(0,0,0,0.12) ),
+    radial-gradient(circle at 10% 20%, rgba(255,255,255,0.02), transparent 10%),
+    repeating-linear-gradient(90deg, rgba(0,0,0,0.03) 0 1px, transparent 1px 40px),
+    linear-gradient(180deg, rgba(0,0,0,0.02), rgba(255,255,255,0.02));
+    background-size:cover;opacity:1;z-index:-1;
+    filter:grayscale(0.05) contrast(0.95);
+  }
+  .wrap{width:100%;max-width:420px}
+  .card{background:var(--card-bg);border-radius:16px;padding:20px;box-shadow:0 10px 30px rgba(11,7,4,0.35);overflow:hidden}
+  .header{display:flex;align-items:center;gap:12px}
+  .logo{width:56px;height:56px;border-radius:10px;display:flex;align-items:center;justify-content:center;
+         background:linear-gradient(180deg,var(--accent2),var(--accent1));color:#111;font-weight:700;font-size:20px;box-shadow:0 6px 18px rgba(180,83,9,0.28)}
+  h1{margin:0;font-size:18px}
+  .subtitle{color:var(--muted);font-size:13px;margin-top:4px}
+  .section{margin-top:16px;padding:12px;border-radius:12px;background:linear-gradient(180deg,#fff,#fff);box-shadow:inset 0 1px 0 rgba(0,0,0,0.02)}
+  .row{display:flex;justify-content:space-between;align-items:center;margin:8px 0}
+  .label{color:var(--muted);font-size:13px}
+  .value{font-weight:600;font-size:15px;word-break:break-all}
+  .iban{font-family:monospace;background:#f3f4f6;padding:8px;border-radius:8px;margin-top:8px;color:#111}
+  .btn{display:block;margin-top:14px;padding:12px;border-radius:12px;border:0;font-weight:700;font-size:16px;cursor:pointer;
+       background:linear-gradient(90deg,var(--accent2),var(--accent1));color:#111}
+  .btn:active{transform:translateY(1px)}
+  .note{margin-top:10px;color:var(--muted);font-size:13px;text-align:center}
+  footer{margin-top:12px;text-align:center;font-size:12px;color:var(--muted)}
+  @media (max-width:400px){h1{font-size:16px}.logo{width:48px;height:48px}}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card" role="main" aria-labelledby="title">
+      <div class="header">
+        <div class="logo">💈</div>
+        <div>
+          <h1 id="title">Mehmet Aşkar Barber</h1>
+          <div class="subtitle">Hızlı ve güvenli ödeme</div>
+        </div>
+      </div>
+      <div class="section" aria-label="Ödeme bilgileri">
+        <div class="row"><div class="label">Alıcı</div><div class="value">Mehmet Aşkar</div></div>
+        <div class="row"><div class="label">Tutar</div><div class="value">300 TL</div></div>
+        <div class="row"><div class="label">Açıklama</div><div class="value">Berber hizmeti ödemesi</div></div>
+        <div style="margin-top:10px">
+          <div class="label">IBAN</div>
+          <div id="iban" class="iban">TR12 3456 7890 1234 5678 9012 34</div>
+          <button id="copyBtn" class="btn" aria-label="IBAN'ı kopyala">💳 IBAN'ı Kopyala</button>
+          <div id="copied" style="display:none;margin-top:8px;color:#059669;text-align:center">IBAN kopyalandı ✓</div>
+        </div>
+        <p class="note">Not: Bu sayfa test amaçlıdır. Gerçek IBAN'ınızı ekleyin ve sayfayı güvenli bir sunucuda barındırın.</p>
+      </div>
+      <footer>© 2025 Mehmet Aşkar Barber</footer>
+    </div>
+  </div>
+<script>
+document.getElementById('copyBtn').addEventListener('click', async function(){
+  const text = document.getElementById('iban').innerText.replace(/[^A-Z0-9 ]/ig, '').trim();
+  try{
+    await navigator.clipboard.writeText(text);
+    const el = document.getElementById('copied'); el.style.display='block';
+    setTimeout(()=>el.style.display='none',2400);
+  }catch(e){
+    alert('Panoya kopyalanamadı. Lütfen IBAN' + 'ı manuel kopyalayın: ' + document.getElementById('iban').innerText);
+  }
+});
+</script>
+</body>
+</html>
